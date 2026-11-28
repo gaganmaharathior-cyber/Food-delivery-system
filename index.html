@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>76 Eats · Order, Cook, Deliver</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Vollkorn:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17181a;--panel:#232427ee;--ink:#f4f3e6;--mute:#b4b3a6;--line:#f4f3e633;--acc:#e8a24a;--bad:#d97b6c;
+--head:'Italiana','Cormorant Garamond',Georgia,serif;--body:'Vollkorn',Georgia,'Times New Roman',serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.chef{--acc:#e0705f}body.del{--acc:#7fc3b5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(70% 60% at 80% 100%,#3a2b1d,transparent),radial-gradient(50% 50% at 0 0,#26343a,transparent),var(--bg);color:var(--ink);font:17px/1.5 var(--body);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:.05em;margin:0}
+h2{font-size:clamp(30px,5vw,56px);margin-bottom:14px;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+input,select{background:#0e0f10aa;border:1px solid var(--line);padding:10px 12px;min-width:0}
+.btn,button.b{background:var(--ink);color:#17181a;border:0;padding:10px 22px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer}
+.btn.acc{background:var(--acc)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#app,header{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:#101112cc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .brand{font:400 30px var(--head)}
+header .me{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.pill{border:1px solid var(--acc);color:var(--acc);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+main{padding:4vh 5vw 14vh}
+.landing{min-height:92vh;display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center;padding:6vh 5vw}
+.landing h1{font-size:clamp(54px,10vw,140px);line-height:1}
+.landing p{color:var(--mute);max-width:36ch}
+.oval{display:inline-block;border:1px solid var(--ink);border-radius:50%;padding:22px 36px;text-align:center;margin-top:18px}
+.login{background:var(--panel);padding:28px;border-top:1px solid var(--line)}
+.roles{display:flex;gap:8px;margin-bottom:18px}
+.roles button{flex:1;background:none;border:1px solid var(--line);padding:10px 4px;cursor:pointer;font-size:14px}
+.roles button.on{border-color:var(--acc);color:var(--acc)}
+.login label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
+.login input,.login select{width:100%}
+.hint{font-size:13.5px;color:var(--mute);margin-top:12px}
+.tabs,.modes{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button,.modes button,.chip{background:#0e0f10aa;border:1px solid var(--line);padding:8px 16px;cursor:pointer}
+.tabs button.on,.modes button.on,.chip.on{border-color:var(--acc);color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.chip{white-space:nowrap;text-align:left}.chip small{display:block;color:var(--mute);font-size:12px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.ctl input[type=text],.ctl #q,.ctl #ad{flex:1;min-width:150px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);padding:20px;border-top:1px solid var(--line);position:relative;display:flex;flex-direction:column;gap:6px}
+.card h3{font:600 18px var(--body);letter-spacing:.03em;padding-right:22px}.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.dot{position:absolute;right:16px;top:20px;width:12px;height:12px;border:2px solid;display:block}.dot.v{border-color:#7fb069;background:radial-gradient(#7fb069 40%,transparent 45%)}.dot.n{border-color:#d9604c;background:radial-gradient(#d9604c 40%,transparent 45%)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.step{display:flex;align-items:center;gap:10px}.step button{width:32px;height:32px;background:var(--acc);color:#17181a;border:0;font-size:20px;cursor:pointer}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#17181a}
+.tray.show{display:flex}.tray .btn{background:#17181a;color:var(--ink)}
+.ord{background:var(--panel);padding:16px;margin-bottom:12px;border-left:3px solid var(--acc)}
+.ord .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ord ul{margin:8px 0;padding-left:18px;color:var(--mute);font-size:15px}
+.tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;margin-right:6px}
+.bar{display:flex;gap:4px;margin:8px 0 4px}.bar i{flex:1;height:4px;background:#f4f3e622}.bar i.on{background:var(--acc)}
+.trk{margin:12px 0 4px}.trk div{display:flex;gap:12px;padding:7px 0;color:var(--mute)}.trk div:before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:5px}.trk div.on{color:var(--ink)}.trk div.on:before{background:var(--acc);border-color:var(--acc)}.trk div.now:before{animation:pulse 1.3s infinite}.trk small{display:block;color:var(--mute);font-size:14px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e8a24a88}100%{box-shadow:0 0 0 10px #e8a24a00}}
+.rate{background:#e8a24a14;border:1px dashed var(--acc);padding:14px;margin-top:12px}.stars button{background:none;border:0;font-size:36px;line-height:1;color:var(--acc);cursor:pointer;padding:0 3px}.stars span{font-size:22px;color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col h3{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}.stat{background:var(--panel);padding:10px 18px}.stat b{font:400 30px var(--head);display:block}.stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.empty{color:var(--mute)}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--bad);color:#17181a;padding:10px 20px;z-index:9;display:none}
+/* 3D backgrounds */
+#bg.cust{perspective:700px}
+#bg i{position:absolute;top:0;font-style:normal;opacity:.3;animation:fall linear infinite;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,-20vh,var(--z)) rotateX(0) rotateY(0)}to{transform:translate3d(var(--dx),115vh,var(--z)) rotateX(360deg) rotateY(720deg)}}
+.kitchen{position:absolute;right:3vw;bottom:4vh;width:min(440px,80vw);height:440px;perspective:800px;opacity:.55}
+.kitchen b{position:absolute;font-weight:400;display:block}
+.chef{font-size:230px;right:90px;bottom:60px;animation:sway 5s ease-in-out infinite alternate;transform-style:preserve-3d}
+@keyframes sway{from{transform:rotateY(-35deg) rotateZ(-3deg)}to{transform:rotateY(35deg) rotateZ(3deg)}}
+.knife{font-size:80px;left:20px;bottom:50px;transform-origin:90% 90%;animation:chop .5s ease-in infinite alternate}
+@keyframes chop{from{transform:rotate(-50deg)}to{transform:rotate(15deg)}}
+.veg{font-size:48px;left:60px;bottom:10px}
+.pan{font-size:90px;right:0;bottom:20px;animation:toss 1.6s ease-in-out infinite}
+@keyframes toss{0%,100%{transform:translateY(0) rotate(-8deg)}40%{transform:translateY(-70px) rotate(-30deg)}}
+.fire{font-size:44px;right:20px;bottom:-14px;animation:flick .4s infinite alternate}
+@keyframes flick{to{transform:scale(1.25) translateY(-4px)}}
+.steam{font-size:50px;right:150px;bottom:280px;animation:steam 3s ease-out infinite}.steam.s2{right:60px;animation-delay:1.4s}
+@keyframes steam{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-120px) scale(1.4);opacity:0}}
+.city u{position:absolute;bottom:26vh;text-decoration:none;opacity:.25;animation:slide linear infinite}
+@keyframes slide{from{transform:translateX(105vw)}to{transform:translateX(-25vw)}}
+.road{position:absolute;left:-10%;right:-10%;bottom:-6vh;height:36vh;background:linear-gradient(#2b2c2f,#0f1011);transform:perspective(500px) rotateX(58deg);transform-origin:bottom}
+.road:before{content:"";position:absolute;left:0;right:0;top:48%;height:8px;background:repeating-linear-gradient(90deg,#f4f3e6 0 70px,transparent 70px 140px);animation:lane 1s linear infinite}
+@keyframes lane{to{background-position-x:-140px}}
+.bike{position:absolute;bottom:14vh;font-size:96px;font-weight:400;animation:ride 8s linear infinite}
+@keyframes ride{0%{transform:translateX(-20vw) scaleX(-1) rotate(0)}25%{transform:translateX(20vw) scaleX(-1) rotate(-3deg)}50%{transform:translateX(55vw) scaleX(-1) rotate(2deg)}100%{transform:translateX(110vw) scaleX(-1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){#bg *{animation:none!important}}
+@media(max-width:820px){.landing,.two,.cols{grid-template-columns:1fr}.chef{font-size:150px}header .me span.nm{display:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="toast" id="toast"></div>
+<div id="hdr"></div>
+<div id="app"></div>
+<div class="tray" id="tray"><span id="trayTxt"></span><button class="btn" data-act="place">Place order</button></div>
+
+<script>
+const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* stylised unicode fonts */
+const U0=(s,A,a)=>[...s].map(c=>c>='A'&&c<='Z'?String.fromCodePoint(A+c.charCodeAt(0)-65):c>='a'&&c<='z'?String.fromCodePoint(a+c.charCodeAt(0)-97):c).join('');
+const CAPS='ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ';
+const fx={script:s=>U0(s,0x1D4D0,0x1D4EA),frak:s=>U0(s,0x1D56C,0x1D586),caps:s=>[...s.toLowerCase()].map(c=>c>='a'&&c<='z'?CAPS[c.charCodeAt(0)-97]:c).join(''),
+ strike:s=>[...s].map(c=>c+'\u0337').join(''),zalgo:s=>[...s].map(c=>c+[0,0,0].map(()=>String.fromCharCode((0x300+Math.random()*0x6f)|0)).join('')).join('')};
+const H=(t,st,tag='h2')=>`<${tag} aria-label="${esc(t)}"><span aria-hidden="true">${fx[st](t)}</span></${tag}>`;
+/* menu data from the Indian dishes list: name|description|price|v/n */
+const R=[
+{id:'north',n:'Punjab Da Dhaba',r:'North India',m:['Butter chicken|Chicken in a mildly spiced tomato sauce|320|n','Chicken tikka|Spiced chicken served on a skewer|280|n','Tandoori chicken|Punjab’s classic, roasted in the tandoor|340|n','Dal makhani|Lentils in butter, tomato and spices|240|v','Paneer butter masala|Soft paneer in a creamy spiced sauce|260|v','Palak paneer|Spinach and paneer in a rich sauce|250|v','Chole bhature|Spiced chickpeas with fluffy fried bread|180|v','Rajma|Kidney beans with assorted spices|200|v','Naan|Tandoor-baked soft flatbread|50|v','Makki ki roti, sarson ka saag|Buttery corn roti with mustard greens|230|v','Jalebi|Twisted sweet dipped in sugar syrup|100|v','Kheer|Rice cooked with milk and dry fruits|110|v']},
+{id:'south',n:'Dakshin Tiffin',r:'South India',m:['Masala dosa|Crisp dosa filled with spiced potato|120|v','Idli|Steamed rice and urad dal cakes|80|v','Vada|Savoury urad dal donut|70|v','Uttapam|Rice pancake with onion and tomato|110|v','Pongal|Comforting rice and lentil dish|110|v','Bisi bele bath|Rice cooked with vegetables and spices|140|v','Kerala parotta|Layered flaky flatbread|60|v','Kerala beef fry|Beef with onions, coconut and curry leaves|300|n','Chicken 65|Popular deep-fried chicken with ginger|260|n','Hyderabadi biryani|Spicy rice dish cooked Hyderabadi style|320|n','Rasam|Tangy tamarind and tomato soup|90|v','Payasam|Rice and milk dessert|100|v']},
+{id:'west',n:'Mumbai Chaat & Thali',r:'West India',m:['Pav bhaji|Mixed vegetable curry with buttered pav|160|v','Vada pav|Spiced potato fritter in a bun|60|v','Dabeli|Potato dabeli masala in a ladi pav|70|v','Pani puri|Crisp puris with spiced water|80|v','Poha|Flattened rice with turmeric and lime|90|v','Dhokla|Soft steamed gram flour snack|100|v','Khandvi|Rolled gram flour snack|110|v','Thepla|Spiced wheat flour paratha|90|v','Undhiyu|Winter Gujarati mixed vegetable curry|220|v','Bombil fry|Crisp fried Bombay duck|280|n','Vindaloo|Goan pork in red chilli paste|300|n','Shrikhand|Thick yogurt dessert with saffron|110|v']},
+{id:'east',n:'Bong Kitchen',r:'East India',m:['Ilish bhapa|Hilsa steamed with mustard and coconut|380|n','Daab chingri|Prawn curry cooked in green coconut|420|n','Chingri malai curry|Prawns in coconut and mustard|400|n','Machher jhol|Bengali fish curry with spices|300|n','Luchi|Puffed bread fried in oil|80|v','Shukto|Bengali mixed vegetables in mustard oil|180|v','Dal|Simple comforting lentils|140|v','Pakhala|Odia fermented rice with yoghurt|130|v','Momo|Tibetan-style steamed dumplings|120|v','Rasagolla|Cottage cheese balls in sugar syrup|90|v','Shondesh|Signature Bengali milk sweet|100|v','Mishti doi|Sweet curd dessert|90|v']},
+{id:'ne',n:'Seven Sisters Kitchen',r:'North-East India',m:['Masor tenga|Assamese sour fish stew with tomato|280|n','Pork jarpaa jurpie|Boiled pork with onion, chilli and ginger|300|n','Sunga pork|Rich spicy pork curry|320|n','Koldil chicken|Chicken cooked with banana flower|300|n','Chak-Hao kheer|Purple rice porridge from Manipur|140|v','Galho|Rice and lentil dish, like khichdi|150|v','Alu pitika|Mashed potato Assamese style|110|v','Bengena pitika|Mashed brinjal|110|v','Khar|Assamese papaya and banana side dish|120|v','Dhup pitha|Sweet Assamese speciality|80|v','Til pitha|Rice powder, sesame and jaggery sweet|80|v','Momo|Steamed dumplings|130|v']},
+{id:'raj',n:'Rajasthani Rasoi',r:'Central & Rajasthan',m:['Dal baati churma|Rajasthani specialty platter|260|v','Kachori|Rajasthani and Marwari special|70|v','Mirchi bada|Stuffed chilli fritter from Jodhpur|60|v','Gatte ki sabzi|Gram flour dumplings in curd gravy|200|v','Litti chokha|Baked wheat balls with sattu and spices|160|v','Missi roti|Pan-fried wheat and gram flour bread|50|v','Kadhi and khichdi|Khichdi served with kadhi|170|v','Murgh musallam|Whole spiced chicken, royal style|380|n','Biryani|Mixed rice dish with spices and meat|280|n','Imarti with rabri|Imarti dessert with thickened milk|130|v','Kulfi falooda|Cooling summer dessert|120|v','Moong dal ki lapsi|Yellow lentils, milk, sugar and nuts|110|v']}
+];
+R.forEach(r=>r.m=r.m.map(s=>{const[n,d,p,v]=s.split('|');return{n,d,p:+p,v:v==='v'}}));
+/* shared store (read-modify-write acts as the lock; syncs across tabs) */
+const SK='eats76';
+const load=()=>{try{return JSON.parse(localStorage.getItem(SK))||{o:[],n:0}}catch{return{o:[],n:0}}};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch{}};
+let S=load(),U=null,cart={},rest='north',mode='delivery',tab='menu',q='',vg=false,table='',addr='',lrole='cust',bgRole='';
+try{U=JSON.parse(sessionStorage.getItem('u'))}catch{}
+const mut=fn=>{S=load();fn(S);save();render()};
+addEventListener('storage',()=>{S=load();if(document.activeElement.tagName!=='INPUT')render()});
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const rn=id=>R.find(r=>r.id===id).n;
+
+/* 3D backgrounds */
+function bg(k){const b=$('bg');b.className=k;let h='';
+ if(k==='cust'){const f=['🍛','🥘','🍚','🥟','🍢','🫓','🍮','🍤','🥭','🍲'];for(let i=0;i<20;i++)h+=`<i style="left:${rnd(0,95)}%;font-size:${rnd(30,72)}px;--z:${rnd(-300,200)}px;--dx:${rnd(-120,120)}px;animation-duration:${rnd(10,22)}s;animation-delay:-${rnd(0,22)}s">${f[i%f.length]}</i>`}
+ if(k==='chef')h='<div class="kitchen"><b class="chef">👨‍🍳</b><b class="knife">🔪</b><b class="veg">🥕</b><b class="pan">🍳</b><b class="fire">🔥</b><b class="steam">♨️</b><b class="steam s2">♨️</b></div>';
+ if(k==='del'){h='<div class="city">';for(let i=0;i<7;i++)h+=`<u style="font-size:${rnd(70,140)}px;animation-duration:${rnd(14,26)}s;animation-delay:-${rnd(0,26)}s">${['🏢','🏬','🏠','🏙️'][i%4]}</u>`;h+='</div><div class="road"></div><b class="bike">🛵</b>'}
+ b.innerHTML=h}
+
+/* views */
+function header(){$('hdr').innerHTML=U?`<header><span class="brand">${fx.script('76 Eats')}</span><div class="me"><span class="pill">${{cust:'Customer',chef:'Chef · '+(U.rest?rn(U.rest):''),del:'Delivery partner'}[U.role]}</span><span class="nm">${esc(U.name)}</span><button class="btn ghost" data-act="out">Log out</button></div></header>`:''}
+function loginView(){
+ const L={cust:['Customer','Order delivery or dine in'],chef:['Chef','Receive and cook orders'],del:['Delivery','Pick up and deliver']};
+ return `<section class="landing"><div><h1 aria-label="76 Eats"><span aria-hidden="true">${fx.script('76 Eats')}</span></h1><p>Order from any kitchen at home, or skip the waiter and send your table order straight to the chefs. Riders carry it to your door.</p><div class="oval">Where great food and great drinks meet</div></div>
+ <div class="login"><div class="roles">${Object.entries(L).map(([k,v])=>`<button data-act="lrole" data-v="${k}" class="${lrole===k?'on':''}">${v[0]}</button>`).join('')}</div>
+ ${H(L[lrole][0]+' login','caps','h3')}<p class="hint">${L[lrole][1]}</p>
+ <label>Your name</label><input id="ln" placeholder="${lrole==='cust'?'e.g. Asha':lrole==='chef'?'Chef name':'Rider name'}">
+ ${lrole==='chef'?`<label>Restaurant</label><select id="lr">${R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('')}</select>`:''}
+ ${lrole!=='cust'?'<label>Password</label><input id="lp" type="password" placeholder="password">':''}
+ <p class="hint">${lrole==='cust'?'No password needed for customers.':'Demo password: <b>'+(lrole==='chef'?'chef123':'ride123')+'</b>'}</p>
+ <button class="btn acc" style="width:100%;margin-top:14px" data-act="in">Enter</button></div></section>`}
+function ocard(o,btns='',cu=false){
+ const ds=o.mode==='dine'?`<span class="tag">Dine in · Table ${esc(o.table)}</span>`:`<span class="tag">Delivery</span>`;
+ const L=o.mode==='dine'?['Placed','Cooking','Ready','Served']:['Placed','Cooking','Ready','On the way','Delivered'],ix=o.mode==='dine'&&o.st===4?3:o.st;
+ return `<div class="ord"><div class="top"><b>#${o.id} · ${esc(o.cust)}${o.st===0?` <span class="tag" aria-label="New">${fx.zalgo('NEW')}</span>`:''}</b><span>${ds}</span></div><small class="empty">${rn(o.rest)}${o.mode==='delivery'?' → '+esc(o.addr):''}</small>
+ <ul>${o.items.map(i=>`<li>${esc(i.n)} × ${i.q}</li>`).join('')}</ul><b>₹${o.total}</b>
+ ${cu?trk(o,ix):`<div class="bar">${L.map((_,i)=>`<i class="${i<=ix?'on':''}"></i>`).join('')}</div><small class="empty">${L[ix]}${o.rider?' · rider '+esc(o.rider):''}</small>`}<div style="margin-top:10px">${btns}</div></div>`}
+const ro=new Set();
+function trk(o,ix){const d=o.mode==='dine';
+ const sub=['Sent to the kitchen. Waiting for the chef to accept it.','The chef is cooking your food right now.',d?'Plated and about to reach your table.':(o.rider?'Rider '+esc(o.rider)+' is picking it up.':'Packed. Waiting for a rider to pick it up.'),'Your rider is on the way to you.','Enjoy your meal!'];
+ const steps=d?[['Order placed',sub[0]],['In progress',sub[1]],['Getting ready to serve',sub[2]],['Served',sub[4]]]:[['Order placed',sub[0]],['In progress',sub[1]],['Getting ready to bring to you',sub[2]],['On the way',sub[3]],['Delivered',sub[4]]];
+ return `<div class="trk">${steps.map(([l,t],i)=>`<div class="${i<=ix?'on':''} ${i===ix&&o.st<4?'now':''}"><span><b>${l}</b>${i===ix?`<small>${t}</small>`:''}</span></div>`).join('')}</div>`+rating(o)}
+function rating(o){if(o.st!==4)return '';
+ if(o.rating)return `<div class="rate">Thanks for rating! <span class="stars"><span>${'★'.repeat(o.rating)}${'☆'.repeat(5-o.rating)}</span></span></div>`;
+ if(!ro.has(o.id))return `<div class="rate"><b>Enjoy your meal!</b><br><small class="empty">When you’ve finished eating, tell us how it was.</small><div style="margin-top:10px"><button class="btn acc" data-act="ropen" data-v="${o.id}">I’ve finished · rate it</button></div></div>`;
+ return `<div class="rate"><b>How was your meal?</b><div class="stars">${[1,2,3,4,5].map(n=>`<button data-act="rate" data-v="${o.id}:${n}" aria-label="${n} stars">${'★'.repeat(1)}</button>`).join('')}</div><small class="empty">Tap a star: 1 is poor, 5 is excellent.</small></div>`}
+function custView(){
+ const mine=S.o.filter(o=>o.cust===U.name).reverse();
+ const head=`<div class="tabs"><button data-act="tab" data-v="menu" class="${tab==='menu'?'on':''}">Order food</button><button data-act="tab" data-v="my" class="${tab==='my'?'on':''}">My orders (${mine.length})</button></div>`;
+ if(tab==='my')return head+H('Your orders','frak')+(mine.map(o=>ocard(o,'',true)).join('')||'<p class="empty">No orders yet.</p>');
+ return head+H('Hungry? Order away','frak')+`<div class="modes"><button data-act="mode" data-v="delivery" class="${mode==='delivery'?'on':''}">🛵 Home delivery</button><button data-act="mode" data-v="dine" class="${mode==='dine'?'on':''}">🍽️ Dine in (no <span aria-label="waiter">${fx.strike('waiter')}</span>)</button></div>
+ <div class="chips">${R.map(x=>`<button data-act="rest" data-v="${x.id}" class="chip ${x.id===rest?'on':''}">${x.n}<small>${x.r}</small></button>`).join('')}</div>
+ <div class="ctl"><input id="q" placeholder="Search dishes" value="${esc(q)}"><label><input type="checkbox" id="vg" ${vg?'checked':''}> Veg only</label>${mode==='dine'?`<input id="tb" placeholder="Table no." value="${esc(table)}" style="width:110px">`:`<input id="ad" placeholder="Delivery address" value="${esc(addr)}">`}</div><div class="cards" id="menu"></div>`}
+function menu(){const m=R.find(r=>r.id===rest).m,e=$('menu');if(!e)return tray();
+ e.innerHTML=m.map((d,i)=>({d,i})).filter(({d})=>(!vg||d.v)&&d.n.toLowerCase().includes(q.toLowerCase())).map(({d,i})=>`<div class="card"><span class="dot ${d.v?'v':'n'}" title="${d.v?'Veg':'Non-veg'}"></span><h3>${d.n}</h3><p>${d.d}</p><div class="row"><b>₹${d.p}</b><span class="step"><button data-act="dec" data-v="${i}">−</button><em>${cart[i]||0}</em><button data-act="inc" data-v="${i}">+</button></span></div></div>`).join('')||'<p class="empty">Nothing matches.</p>';tray()}
+function tray(){const m=R.find(r=>r.id===rest).m,n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(cart).reduce((a,[i,c])=>a+m[i].p*c,0);
+ $('tray').classList.toggle('show',!!U&&U.role==='cust'&&tab==='menu'&&n>0);$('trayTxt').textContent=`${n} item${n>1?'s':''} · ₹${t} · ${mode==='dine'?'Dine in':'Delivery'}`}
+function chefView(){
+ const os=S.o.filter(o=>o.rest===U.rest),by=s=>os.filter(o=>o.st===s),rt=os.filter(o=>o.rating),avg=rt.length?(rt.reduce((a,o)=>a+o.rating,0)/rt.length).toFixed(1)+'★':'–';
+ const act=(o,a,l)=>`<button class="btn acc" data-act="${a}" data-v="${o.id}">${l}</button>`;
+ const col=(t,list,fn)=>`<div class="col">${H(t,'caps','h3')}${list.map(o=>ocard(o,fn(o))).join('')||'<p class="empty">Nothing here.</p>'}</div>`;
+ return H(rn(U.rest)+' kitchen','caps')+`<div class="stats"><div class="stat"><b>${by(0).length}</b><span>New</span></div><div class="stat"><b>${by(1).length}</b><span>Cooking</span></div><div class="stat"><b>${os.filter(o=>o.st===4).length}</b><span>Completed</span></div><div class="stat"><b>${avg}</b><span>Avg rating</span></div></div>
+ <div class="cols">${col('New orders',by(0),o=>act(o,'cook','Accept & cook'))}${col('Cooking',by(1),o=>act(o,'ready','Mark ready'))}${col('Ready',by(2),o=>o.mode==='dine'?act(o,'serve','Served to table'):'<small class="empty">Waiting for a rider</small>')}</div>`}
+function delView(){
+ const avail=S.o.filter(o=>o.mode==='delivery'&&o.st===2&&!o.rider),mine=S.o.filter(o=>o.rider===U.name&&o.st<4),done=S.o.filter(o=>o.rider===U.name&&o.st===4).length;
+ return H('Delivery desk','caps')+`<div class="stats"><div class="stat"><b>${done}</b><span>Delivered</span></div><div class="stat"><b>₹${done*40}</b><span>Earned</span></div><div class="stat"><b>${avail.length}</b><span>Ready for pickup</span></div></div>
+ <div class="two"><div>${H('Ready for pickup','frak','h3')}${avail.map(o=>ocard(o,`<button class="btn acc" data-act="take" data-v="${o.id}">Accept pickup</button>`)).join('')||'<p class="empty">No orders waiting.</p>'}</div>
+ <div>${H('My deliveries','frak','h3')}${mine.map(o=>ocard(o,o.st===2?`<button class="btn acc" data-act="pick" data-v="${o.id}">Picked up</button>`:`<button class="btn acc" data-act="drop" data-v="${o.id}">Delivered</button>`)).join('')||'<p class="empty">You have no active deliveries.</p>'}</div></div>`}
+function render(){
+ const k=U?U.role:'cust';document.body.className=U?U.role:'';
+ if(bgRole!==k){bg(k);bgRole=k}
+ header();
+ $('app').innerHTML=!U?loginView():`<main>${{cust:custView,chef:chefView,del:delView}[U.role]()}</main>`;
+ if(U&&U.role==='cust')menu();else $('tray').classList.remove('show');
+}
+/* actions */
+const A={
+ lrole:v=>{lrole=v;render()},
+ ropen:v=>{ro.add(+v);render()},
+ rate:v=>{const[i,n]=v.split(':');mut(s=>{const o=s.o.find(x=>x.id==i);if(o&&o.st===4&&o.cust===U.name&&!o.rating)o.rating=+n});toast('Thanks for rating!')},
+ in(){const n=$('ln').value.trim();if(!n)return toast('Please enter your name.');
+  if(lrole==='chef'&&$('lp').value!=='chef123'||lrole==='del'&&$('lp').value!=='ride123')return toast('Wrong password.');
+  U={role:lrole,name:n,rest:lrole==='chef'?$('lr').value:null};try{sessionStorage.setItem('u',JSON.stringify(U))}catch{};render()},
+ out(){U=null;cart={};try{sessionStorage.removeItem('u')}catch{};render()},
+ tab:v=>{tab=v;render()},mode:v=>{mode=v;render()},
+ rest:v=>{if(v!==rest)cart={};rest=v;render()},
+ inc:v=>{cart[v]=(cart[v]||0)+1;menu()},dec:v=>{cart[v]=Math.max(0,(cart[v]||0)-1);menu()},
+ place(){const m=R.find(r=>r.id===rest).m,items=Object.entries(cart).filter(([,c])=>c>0).map(([i,c])=>({n:m[i].n,q:c,p:m[i].p}));
+  if(!items.length)return;if(mode==='dine'&&!table.trim())return toast('Enter your table number.');if(mode==='delivery'&&!addr.trim())return toast('Enter a delivery address.');
+  const total=items.reduce((a,i)=>a+i.p*i.q,0),o={rest,mode,table:table.trim(),addr:addr.trim(),cust:U.name,items,total,st:0};
+  cart={};tab='my';mut(s=>{o.id=++s.n;s.o.push(o)});toast('Order sent to the kitchen!')},
+ /* each action re-checks the current state inside mut, so two people can never claim the same order */
+ cook:v=>mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.st===0)o.st=1}),
+ ready:v=>mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.st===1)o.st=2}),
+ serve:v=>mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.st===2&&o.mode==='dine')o.st=4}),
+ take:v=>{const b=load().o.find(x=>x.id==v);if(!b||b.rider)toast('Another rider already took it.');mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.st===2&&!o.rider)o.rider=U.name})},
+ pick:v=>mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.rider===U.name&&o.st===2)o.st=3}),
+ drop:v=>mut(s=>{const o=s.o.find(x=>x.id==v);if(o&&o.rider===U.name&&o.st===3)o.st=4})
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset.v)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;menu()}else if(t.id==='tb')table=t.value;else if(t.id==='ad')addr=t.value});
+document.addEventListener('change',e=>{if(e.target.id==='vg'){vg=e.target.checked;menu()}});
+render();
+</script>
+</body>
+</html>
