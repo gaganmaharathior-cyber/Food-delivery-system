@@ -1,0 +1,476 @@
+[
+ {
+  "id": "north",
+  "n": "Punjab Da Dhaba",
+  "r": "North India",
+  "m": [
+   {
+    "n": "Butter chicken",
+    "d": "Chicken in a mildly spiced tomato sauce",
+    "p": 320,
+    "v": false
+   },
+   {
+    "n": "Chicken tikka",
+    "d": "Spiced chicken served on a skewer",
+    "p": 280,
+    "v": false
+   },
+   {
+    "n": "Tandoori chicken",
+    "d": "Punjab’s classic, roasted in the tandoor",
+    "p": 340,
+    "v": false
+   },
+   {
+    "n": "Dal makhani",
+    "d": "Lentils in butter, tomato and spices",
+    "p": 240,
+    "v": true
+   },
+   {
+    "n": "Paneer butter masala",
+    "d": "Soft paneer in a creamy spiced sauce",
+    "p": 260,
+    "v": true
+   },
+   {
+    "n": "Palak paneer",
+    "d": "Spinach and paneer in a rich sauce",
+    "p": 250,
+    "v": true
+   },
+   {
+    "n": "Chole bhature",
+    "d": "Spiced chickpeas with fluffy fried bread",
+    "p": 180,
+    "v": true
+   },
+   {
+    "n": "Rajma",
+    "d": "Kidney beans with assorted spices",
+    "p": 200,
+    "v": true
+   },
+   {
+    "n": "Naan",
+    "d": "Tandoor-baked soft flatbread",
+    "p": 50,
+    "v": true
+   },
+   {
+    "n": "Makki ki roti, sarson ka saag",
+    "d": "Buttery corn roti with mustard greens",
+    "p": 230,
+    "v": true
+   },
+   {
+    "n": "Jalebi",
+    "d": "Twisted sweet dipped in sugar syrup",
+    "p": 100,
+    "v": true
+   },
+   {
+    "n": "Kheer",
+    "d": "Rice cooked with milk and dry fruits",
+    "p": 110,
+    "v": true
+   }
+  ]
+ },
+ {
+  "id": "south",
+  "n": "Dakshin Tiffin",
+  "r": "South India",
+  "m": [
+   {
+    "n": "Masala dosa",
+    "d": "Crisp dosa filled with spiced potato",
+    "p": 120,
+    "v": true
+   },
+   {
+    "n": "Idli",
+    "d": "Steamed rice and urad dal cakes",
+    "p": 80,
+    "v": true
+   },
+   {
+    "n": "Vada",
+    "d": "Savoury urad dal donut",
+    "p": 70,
+    "v": true
+   },
+   {
+    "n": "Uttapam",
+    "d": "Rice pancake with onion and tomato",
+    "p": 110,
+    "v": true
+   },
+   {
+    "n": "Pongal",
+    "d": "Comforting rice and lentil dish",
+    "p": 110,
+    "v": true
+   },
+   {
+    "n": "Bisi bele bath",
+    "d": "Rice cooked with vegetables and spices",
+    "p": 140,
+    "v": true
+   },
+   {
+    "n": "Kerala parotta",
+    "d": "Layered flaky flatbread",
+    "p": 60,
+    "v": true
+   },
+   {
+    "n": "Kerala beef fry",
+    "d": "Beef with onions, coconut and curry leaves",
+    "p": 300,
+    "v": false
+   },
+   {
+    "n": "Chicken 65",
+    "d": "Popular deep-fried chicken with ginger",
+    "p": 260,
+    "v": false
+   },
+   {
+    "n": "Hyderabadi biryani",
+    "d": "Spicy rice dish cooked Hyderabadi style",
+    "p": 320,
+    "v": false
+   },
+   {
+    "n": "Rasam",
+    "d": "Tangy tamarind and tomato soup",
+    "p": 90,
+    "v": true
+   },
+   {
+    "n": "Payasam",
+    "d": "Rice and milk dessert",
+    "p": 100,
+    "v": true
+   }
+  ]
+ },
+ {
+  "id": "west",
+  "n": "Mumbai Chaat & Thali",
+  "r": "West India",
+  "m": [
+   {
+    "n": "Pav bhaji",
+    "d": "Mixed vegetable curry with buttered pav",
+    "p": 160,
+    "v": true
+   },
+   {
+    "n": "Vada pav",
+    "d": "Spiced potato fritter in a bun",
+    "p": 60,
+    "v": true
+   },
+   {
+    "n": "Dabeli",
+    "d": "Potato dabeli masala in a ladi pav",
+    "p": 70,
+    "v": true
+   },
+   {
+    "n": "Pani puri",
+    "d": "Crisp puris with spiced water",
+    "p": 80,
+    "v": true
+   },
+   {
+    "n": "Poha",
+    "d": "Flattened rice with turmeric and lime",
+    "p": 90,
+    "v": true
+   },
+   {
+    "n": "Dhokla",
+    "d": "Soft steamed gram flour snack",
+    "p": 100,
+    "v": true
+   },
+   {
+    "n": "Khandvi",
+    "d": "Rolled gram flour snack",
+    "p": 110,
+    "v": true
+   },
+   {
+    "n": "Thepla",
+    "d": "Spiced wheat flour paratha",
+    "p": 90,
+    "v": true
+   },
+   {
+    "n": "Undhiyu",
+    "d": "Winter Gujarati mixed vegetable curry",
+    "p": 220,
+    "v": true
+   },
+   {
+    "n": "Bombil fry",
+    "d": "Crisp fried Bombay duck",
+    "p": 280,
+    "v": false
+   },
+   {
+    "n": "Vindaloo",
+    "d": "Goan pork in red chilli paste",
+    "p": 300,
+    "v": false
+   },
+   {
+    "n": "Shrikhand",
+    "d": "Thick yogurt dessert with saffron",
+    "p": 110,
+    "v": true
+   }
+  ]
+ },
+ {
+  "id": "east",
+  "n": "Bong Kitchen",
+  "r": "East India",
+  "m": [
+   {
+    "n": "Ilish bhapa",
+    "d": "Hilsa steamed with mustard and coconut",
+    "p": 380,
+    "v": false
+   },
+   {
+    "n": "Daab chingri",
+    "d": "Prawn curry cooked in green coconut",
+    "p": 420,
+    "v": false
+   },
+   {
+    "n": "Chingri malai curry",
+    "d": "Prawns in coconut and mustard",
+    "p": 400,
+    "v": false
+   },
+   {
+    "n": "Machher jhol",
+    "d": "Bengali fish curry with spices",
+    "p": 300,
+    "v": false
+   },
+   {
+    "n": "Luchi",
+    "d": "Puffed bread fried in oil",
+    "p": 80,
+    "v": true
+   },
+   {
+    "n": "Shukto",
+    "d": "Bengali mixed vegetables in mustard oil",
+    "p": 180,
+    "v": true
+   },
+   {
+    "n": "Dal",
+    "d": "Simple comforting lentils",
+    "p": 140,
+    "v": true
+   },
+   {
+    "n": "Pakhala",
+    "d": "Odia fermented rice with yoghurt",
+    "p": 130,
+    "v": true
+   },
+   {
+    "n": "Momo",
+    "d": "Tibetan-style steamed dumplings",
+    "p": 120,
+    "v": true
+   },
+   {
+    "n": "Rasagolla",
+    "d": "Cottage cheese balls in sugar syrup",
+    "p": 90,
+    "v": true
+   },
+   {
+    "n": "Shondesh",
+    "d": "Signature Bengali milk sweet",
+    "p": 100,
+    "v": true
+   },
+   {
+    "n": "Mishti doi",
+    "d": "Sweet curd dessert",
+    "p": 90,
+    "v": true
+   }
+  ]
+ },
+ {
+  "id": "ne",
+  "n": "Seven Sisters Kitchen",
+  "r": "North-East India",
+  "m": [
+   {
+    "n": "Masor tenga",
+    "d": "Assamese sour fish stew with tomato",
+    "p": 280,
+    "v": false
+   },
+   {
+    "n": "Pork jarpaa jurpie",
+    "d": "Boiled pork with onion, chilli and ginger",
+    "p": 300,
+    "v": false
+   },
+   {
+    "n": "Sunga pork",
+    "d": "Rich spicy pork curry",
+    "p": 320,
+    "v": false
+   },
+   {
+    "n": "Koldil chicken",
+    "d": "Chicken cooked with banana flower",
+    "p": 300,
+    "v": false
+   },
+   {
+    "n": "Chak-Hao kheer",
+    "d": "Purple rice porridge from Manipur",
+    "p": 140,
+    "v": true
+   },
+   {
+    "n": "Galho",
+    "d": "Rice and lentil dish, like khichdi",
+    "p": 150,
+    "v": true
+   },
+   {
+    "n": "Alu pitika",
+    "d": "Mashed potato Assamese style",
+    "p": 110,
+    "v": true
+   },
+   {
+    "n": "Bengena pitika",
+    "d": "Mashed brinjal",
+    "p": 110,
+    "v": true
+   },
+   {
+    "n": "Khar",
+    "d": "Assamese papaya and banana side dish",
+    "p": 120,
+    "v": true
+   },
+   {
+    "n": "Dhup pitha",
+    "d": "Sweet Assamese speciality",
+    "p": 80,
+    "v": true
+   },
+   {
+    "n": "Til pitha",
+    "d": "Rice powder, sesame and jaggery sweet",
+    "p": 80,
+    "v": true
+   },
+   {
+    "n": "Momo",
+    "d": "Steamed dumplings",
+    "p": 130,
+    "v": true
+   }
+  ]
+ },
+ {
+  "id": "raj",
+  "n": "Rajasthani Rasoi",
+  "r": "Central & Rajasthan",
+  "m": [
+   {
+    "n": "Dal baati churma",
+    "d": "Rajasthani specialty platter",
+    "p": 260,
+    "v": true
+   },
+   {
+    "n": "Kachori",
+    "d": "Rajasthani and Marwari special",
+    "p": 70,
+    "v": true
+   },
+   {
+    "n": "Mirchi bada",
+    "d": "Stuffed chilli fritter from Jodhpur",
+    "p": 60,
+    "v": true
+   },
+   {
+    "n": "Gatte ki sabzi",
+    "d": "Gram flour dumplings in curd gravy",
+    "p": 200,
+    "v": true
+   },
+   {
+    "n": "Litti chokha",
+    "d": "Baked wheat balls with sattu and spices",
+    "p": 160,
+    "v": true
+   },
+   {
+    "n": "Missi roti",
+    "d": "Pan-fried wheat and gram flour bread",
+    "p": 50,
+    "v": true
+   },
+   {
+    "n": "Kadhi and khichdi",
+    "d": "Khichdi served with kadhi",
+    "p": 170,
+    "v": true
+   },
+   {
+    "n": "Murgh musallam",
+    "d": "Whole spiced chicken, royal style",
+    "p": 380,
+    "v": false
+   },
+   {
+    "n": "Biryani",
+    "d": "Mixed rice dish with spices and meat",
+    "p": 280,
+    "v": false
+   },
+   {
+    "n": "Imarti with rabri",
+    "d": "Imarti dessert with thickened milk",
+    "p": 130,
+    "v": true
+   },
+   {
+    "n": "Kulfi falooda",
+    "d": "Cooling summer dessert",
+    "p": 120,
+    "v": true
+   },
+   {
+    "n": "Moong dal ki lapsi",
+    "d": "Yellow lentils, milk, sugar and nuts",
+    "p": 110,
+    "v": true
+   }
+  ]
+ }
+]

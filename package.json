@@ -1,0 +1,9 @@
+{
+  "name": "food-delex",
+  "version": "1.0.0",
+  "description": "FOOD-DELEX: food delivery and dine-in ordering with separate customer, chef and delivery logins",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
