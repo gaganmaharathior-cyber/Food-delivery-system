@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>76 Eats · Order, Cook, Deliver</title>
+<title>FOOD-DELEX · Order, Cook, Deliver</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='215 155 310 310'%3E%3Crect x='215' y='155' width='310' height='310' rx='50' fill='%232f2f2f'/%3E%3Cpath d='M303 228Q370 168 437 228' stroke='%23f15a24' stroke-width='20' fill='none' stroke-linecap='round'/%3E%3Cpolygon points='270,248 470,248 492,285 472,447 268,447 248,285' fill='%23f15a24'/%3E%3Cg stroke='%232f2f2f' fill='none' stroke-linecap='round'%3E%3Cpath d='M321 278v36M336 276v38M351 278v36M321 306q0 24 15 24t15-24' stroke-width='7'/%3E%3Cpath d='M336 330V412M402 340V412' stroke-width='14'/%3E%3C/g%3E%3Cellipse cx='402' cy='315' rx='26' ry='40' fill='%232f2f2f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Vollkorn:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#17181a;--panel:#232427ee;--ink:#f4f3e6;--mute:#b4b3a6;--line:#f4f3e633;--acc:#e8a24a;--bad:#d97b6c;
@@ -21,12 +22,12 @@ input,select{background:#0e0f10aa;border:1px solid var(--line);padding:10px 12px
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #app,header{position:relative;z-index:1}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:#101112cc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-header .brand{font:400 30px var(--head)}
+header .brand{font:400 30px var(--head);display:flex;align-items:center;gap:10px}.lg{width:42px;height:42px;flex:none;border-radius:10px}.lgfull{width:190px;height:auto;display:block;margin-bottom:22px;border-radius:20px}
 header .me{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
 .pill{border:1px solid var(--acc);color:var(--acc);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 main{padding:4vh 5vw 14vh}
 .landing{min-height:92vh;display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center;padding:6vh 5vw}
-.landing h1{font-size:clamp(54px,10vw,140px);line-height:1}
+.landing h1{font-size:clamp(44px,8vw,112px);line-height:1}.brand small,.landing h1 small{font:400 .45em var(--body);color:var(--mute);letter-spacing:.08em}
 .landing p{color:var(--mute);max-width:36ch}
 .oval{display:inline-block;border:1px solid var(--ink);border-radius:50%;padding:22px 36px;text-align:center;margin-top:18px}
 .login{background:var(--panel);padding:28px;border-top:1px solid var(--line)}
@@ -136,10 +137,11 @@ function bg(k){const b=$('bg');b.className=k;let h='';
  b.innerHTML=h}
 
 /* views */
-function header(){$('hdr').innerHTML=U?`<header><span class="brand">${fx.script('76 Eats')}</span><div class="me"><span class="pill">${{cust:'Customer',chef:'Chef · '+(U.rest?rn(U.rest):''),del:'Delivery partner'}[U.role]}</span><span class="nm">${esc(U.name)}</span><button class="btn ghost" data-act="out">Log out</button></div></header>`:''}
+const ICON="<svg class='lg' xmlns='http://www.w3.org/2000/svg' viewBox='215 155 310 310' aria-hidden='true'><rect x='215' y='155' width='310' height='310' rx='50' fill='#2f2f2f'/><path d='M303 228Q370 168 437 228' stroke='#f15a24' stroke-width='20' fill='none' stroke-linecap='round'/><polygon points='270,248 470,248 492,285 472,447 268,447 248,285' fill='#f15a24'/><g stroke='#2f2f2f' fill='none' stroke-linecap='round'><path d='M321 278v36M336 276v38M351 278v36M321 306q0 24 15 24t15-24' stroke-width='7'/><path d='M336 330V412M402 340V412' stroke-width='14'/></g><ellipse cx='402' cy='315' rx='26' ry='40' fill='#2f2f2f'/></svg>",LOGOFULL="<svg class='lgfull' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 740' role='img' aria-label='FOOD-DELEX food delivery logo'><rect width='720' height='740' rx='46' fill='#2f2f2f'/><path d='M303 228Q370 168 437 228' stroke='#f15a24' stroke-width='20' fill='none' stroke-linecap='round'/><polygon points='270,248 470,248 492,285 472,447 268,447 248,285' fill='#f15a24'/><g stroke='#2f2f2f' fill='none' stroke-linecap='round'><path d='M321 278v36M336 276v38M351 278v36M321 306q0 24 15 24t15-24' stroke-width='7'/><path d='M336 330V412M402 340V412' stroke-width='14'/></g><ellipse cx='402' cy='315' rx='26' ry='40' fill='#2f2f2f'/><text x='360' y='508' text-anchor='middle' font-family='Arial Black,Arial,Helvetica,sans-serif' font-weight='900' font-size='64' fill='#fff'>FOOD-DELEX</text><text x='360' y='556' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='25' fill='#ddd' letter-spacing='7'>FOOD DELIVERY</text></svg>";
+function header(){$('hdr').innerHTML=U?`<header><span class="brand" aria-label="FOOD-DELEX">${ICON}<span aria-hidden="true">${fx.script('FOOD-DELEX')}</span></span><div class="me"><span class="pill">${{cust:'Customer',chef:'Chef · '+(U.rest?rn(U.rest):''),del:'Delivery partner'}[U.role]}</span><span class="nm">${esc(U.name)}</span><button class="btn ghost" data-act="out">Log out</button></div></header>`:''}
 function loginView(){
  const L={cust:['Customer','Order delivery or dine in'],chef:['Chef','Receive and cook orders'],del:['Delivery','Pick up and deliver']};
- return `<section class="landing"><div><h1 aria-label="76 Eats"><span aria-hidden="true">${fx.script('76 Eats')}</span></h1><p>Order from any kitchen at home, or skip the waiter and send your table order straight to the chefs. Riders carry it to your door.</p><div class="oval">Where great food and great drinks meet</div></div>
+ return `<section class="landing"><div>${LOGOFULL}<h1 aria-label="FOOD-DELEX"><span aria-hidden="true">${fx.script('FOOD-DELEX')}</span></h1><p>Order from any kitchen at home, or skip the waiter and send your table order straight to the chefs. Riders carry it to your door.</p><div class="oval">Where great food and great drinks meet</div></div>
  <div class="login"><div class="roles">${Object.entries(L).map(([k,v])=>`<button data-act="lrole" data-v="${k}" class="${lrole===k?'on':''}">${v[0]}</button>`).join('')}</div>
  ${H(L[lrole][0]+' login','caps','h3')}<p class="hint">${L[lrole][1]}</p>
  <label>Your name</label><input id="ln" placeholder="${lrole==='cust'?'e.g. Asha':lrole==='chef'?'Chef name':'Rider name'}">
